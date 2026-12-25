@@ -3,6 +3,9 @@
 My explorable is to explain logic gates and show how adder circuits are built on top of them.
 It is made with plain HTML, CSS, and JavaScript, so it can run in any modern web browser without additional dependencies.
 
+# Here's the link
+[How Computers Do Math](https://legend1243.github.io/explorables--2/)
+
 # Credits
 
 - Images: Sourced from Wikimedia Commons, except for the truth tables (which I created using PowerPoint) and the thinking meme (sourced from Google Images).
