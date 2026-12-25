@@ -1,0 +1,505 @@
+/* ================================
+   Theme and global styles
+================================ */
+
+:root {
+    --background: #f3f6fa;
+    --surface: #ffffff;
+    --primary: #243b55;
+    --accent: #3478c9;
+    --accent-light: #eaf2fc;
+    --text: #263445;
+    --muted: #64748b;
+    --border: #dce4ed;
+
+    --success-bg: #dff5e5;
+    --success-border: #24964b;
+    --success-text: #18783a;
+    --error-bg: #fde8e8;
+    --error-border: #d94444;
+    --error-text: #b52d2d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 32px 20px;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ================================
+   Header and ending
+================================ */
+
+header {
+    margin-bottom: 28px;
+    padding: 48px 32px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+}
+
+header p {
+    margin: 12px 0 0;
+    color: #cbd8e8;
+}
+
+#ending {
+    margin-bottom: 28px;
+    padding: 48px 32px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #17243a, #263f60);
+    box-shadow: 0 8px 25px rgb(0 0 0 / 12%);
+    color: white;
+    text-align: center;
+}
+
+#ending h1 {
+    margin-bottom: 25px;
+    color: white;
+    font-size: clamp(25px, 4vw, 36px);
+}
+
+#ending h2 {
+    margin: 12px 0;
+    color: #cbd8ed;
+    font-size: clamp(17px, 2.5vw, 21px);
+    font-weight: 500;
+}
+
+/* ================================
+   Main content and nested sections
+================================ */
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sub {
+    padding: 28px 32px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 3px 10px rgb(30 50 80 / 4%);
+}
+
+.sub > h2 {
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    color: var(--primary);
+    font-size: 1.65rem;
+}
+
+.subsub {
+    margin: 24px 0;
+    padding: 20px;
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    background: #f7f9fc;
+}
+
+.subsub h2 {
+    margin-top: 0;
+    color: var(--primary);
+    font-size: 1.3rem;
+}
+
+.subsubsub {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: var(--accent-light);
+}
+
+.smartstuff {
+    margin: 16px 0;
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+}
+
+.smartstuff p {
+    margin: 6px 0;
+}
+
+/* ================================
+   Text, links, and lists
+================================ */
+
+p {
+    margin: 12px 0;
+}
+
+h3 {
+    color: var(--primary);
+}
+
+a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#evil {
+    color: #b45353;
+    font-style: italic;
+}
+
+#POWERFUL {
+    color: var(--accent);
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+ol {
+    padding-left: 28px;
+}
+
+li {
+    margin-bottom: 24px;
+    padding-left: 6px;
+}
+
+li::marker {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+li h3 {
+    margin-bottom: 8px;
+}
+
+/* ================================
+   Images and truth tables
+================================ */
+
+img {
+    display: block;
+    max-width: 50%;
+    height: auto;
+    margin: 16px auto;
+    border-radius: 6px;
+}
+
+img[src=""] {
+    display: none;
+}
+
+.truth {
+    margin-top: 20px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* ================================
+   Shared interactive elements
+================================ */
+
+canvas {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    min-height: 120px;
+    margin: 16px auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+button {
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    background: #245fa5;
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+#quiz-1,
+.choose-logic-gate-1,
+.choose-logic-gate-2,
+#Show-complete-half-adder-circuit,
+#multi-bit-adder,
+[id="1bit-half-adder-expected-results"],
+[id="1-bit-full-adder"] {
+    margin: 20px 0;
+}
+
+/* ================================
+   Quiz
+================================ */
+
+#quiz-1 {
+    margin: 20px 0;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.quiz-progress {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.quiz-question {
+    margin: 16px 0;
+    color: var(--primary);
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.quiz-option,
+.quiz-next {
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.quiz-option:hover:not(:disabled),
+.quiz-next:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+}
+
+.quiz-option:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.quiz-option.quiz-correct {
+    border-color: #35a765;
+    background: #d9f5e3;
+    color: #176b39;
+    opacity: 1;
+}
+
+.quiz-option.quiz-wrong {
+    border-color: #d9534f;
+    background: #fce1e1;
+    color: #a52d2a;
+    opacity: 1;
+}
+
+.quiz-feedback {
+    margin: 18px 0;
+    font-weight: 600;
+}
+
+.quiz-feedback.correct {
+    color: #21834b;
+}
+
+.quiz-feedback.incorrect {
+    color: #c03935;
+}
+
+.quiz-next {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: white;
+}
+
+.quiz-next:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.quiz-result {
+    color: var(--accent);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ================================
+   Half-adder
+================================ */
+
+canvas[id="1bit-half-adder-expected-results"] {
+    max-width: 560px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.half-adder-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.half-adder-option {
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.half-adder-option:hover {
+    background: var(--accent-light);
+}
+
+.half-adder-option.selected {
+    border-color: var(--accent);
+}
+
+.half-adder-option.correct,
+.half-adder-feedback.correct {
+    border-color: var(--success-border);
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.half-adder-option.wrong,
+.half-adder-feedback.incorrect {
+    border-color: var(--error-border);
+    background: var(--error-bg);
+    color: var(--error-text);
+}
+
+#Show-complete-half-adder-circuit {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+#Show-complete-half-adder-circuit canvas {
+    max-width: 560px;
+}
+
+#Show-complete-half-adder-circuit img,
+[id="1-bit-full-adder"] img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 16px auto;
+}
+
+.button-reply {
+    margin-left: 8px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* ================================
+   Full-adder
+================================ */
+
+#full-adder-demo {
+    max-width: 560px;
+    margin: 12px 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ================================
+   Multi-bit adder
+================================ */
+
+#multi-bit-adder-demo,
+#multi-bit-circuit {
+    max-width: 900px;
+    height: auto;
+    margin: 12px 0 24px;
+    border-radius: 10px;
+}
+
+#multi-bit-adder-demo {
+    cursor: pointer;
+}
+
+/* ================================
+   Responsive layout
+================================ */
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header {
+        padding: 36px 18px;
+    }
+
+    .sub {
+        padding: 20px 16px;
+    }
+
+    .subsub {
+        padding: 16px 12px;
+    }
+
+    .sub > h2 {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .quiz-options {
+        grid-template-columns: 1fr;
+    }
+}

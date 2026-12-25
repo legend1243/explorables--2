@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Computers Do Math?</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>How Computers Do Math?</h1>
+            <p>By Legend1243 aka EC_coder</p>
+        </header>
+        <div class="content">
+            <div class="sub">
+                <h2>Introduction</h2>
+                <p>
+                    We all know that computers perform math by using binary and logic gates,
+                    but how exactly?
+                </p>
+                <p>
+                    In this explorable, we will start from introduction of logic gates,
+                    to contructing our own addition calculator using them.
+                </p>
+            </div>
+            <div class="sub">
+                <h2>Logic Gates</h2>
+                <p>
+                    Logic gates are fundamental building blocks of digital circuits. They take
+                    binary inputs (0s and 1s) and produce binary outputs according to specific logical rules.
+                </p>
+                <p>
+                    Modern logic gates are based on <a href="https://en.wikipedia.org/wiki/Boolean_algebra">Boolean
+                        Algebra</a>, for those
+                    who are interested, can visit the wikipedia page.
+                </p>
+                <p>
+                    There are 3 basic logic gates and 4 derived logic gates:
+                </p>
+                <div class="subsub">
+                    <h2>Basic Logic Gates</h2>
+                    <ol>
+
+                        <li>
+                            <h3>
+                                NOT Gate
+                            </h3>
+                            <p>
+                                This gate represents negation, where 1 is turned into 0, and 0 is turned into 1.
+                            </p>
+                            <canvas id="not_function">
+
+                            </canvas>
+                            <p>
+                                To visualise the operation, we also use truth tables.
+                            </p>
+                            <p class="truth">Truth table : </p>
+                            <img src="./images/NOT_gate_truth_table.png" alt="NOT truth table">
+                        </li>
+                        <li>
+                            <h3>
+                                OR Gate
+                            </h3>
+                            <p>
+                                This gate returns 1 if one of its inputs is 1.
+                            </p>
+                            <canvas id="or_function">
+
+                            </canvas>
+                            <p class="truth">Truth table : </p>
+                            <img src="./images/OR_gate_truth_table.png" alt="OR truth table">
+                        </li>
+                        <li>
+                            <h3>
+                                AND Gate
+                            </h3>
+                            <p>
+                                This gate returns 1 if both of its inputs are 1.
+                            </p>
+                            <canvas id="AND_function">
+
+                            </canvas>
+                            <p class="truth">Truth table : </p>
+                            <img src="./images/AND_gate_truth_table.png" alt="AND truth table">
+                        </li>
+                    </ol>
+                </div>
+                <div class="subsub">
+                    <h2>Derived Logic Gates</h2>
+                    <ol>
+
+                        <li>
+                            <h3>
+                                NOR Gate
+                            </h3>
+                            <p>
+                                This gate is the negation of the OR gate. Yes it is basically: OR gate + NOT gate.
+                            </p>
+                            <p>
+                                Side note: NOR gate and NAND gate are also called universal gates,
+                                because you can build any circuits or any logic gates using only 1 of them.
+                            </p>
+                            <!-- show both nor and or+not combination -->
+                            <canvas id="nor_function">
+
+                            </canvas>
+                            <p class="truth">Truth table : </p>
+                            <img src="./images/NOR_gate_truth_table.png" alt="NOR truth table">
+                        </li>
+                        <li>
+                            <h3>
+                                NAND Gate
+                            </h3>
+                            <p>
+                                This gate is the negation of AND gate, AND + NOT.
+                            </p>
+                            <canvas id="NAND_function">
+
+                            </canvas>
+                            <p class="truth">Truth table : </p>
+                            <img src="./images/NAND_gate_truth_table.png" alt="NAND truth table">
+                        </li>
+                        <li>
+                            <h3>
+                                XOR Gate
+                            </h3>
+                            <p>
+                                This gate returns 1 only if ONE of the inputs are 1 but not when both of them is 1.
+
+                            </p>
+                            <p>Which means both 00 and 11 returns 0.</p>
+                            <canvas id="XOR_function">
+
+                            </canvas>
+                            <p class="truth">Truth table : </p>
+                            <img src="./images/XOR_gate_truth_table.png" alt="XOR truth table">
+                        </li>
+                        <li>
+                            <h3>
+                                XNOR Gate
+                            </h3>
+                            <p>
+                                This gate is the negation of XOR gate, XOR+NOT.
+                            </p>
+                            <p>
+                                This gate returns 1 only if both of the inputs are the same.
+                            </p>
+                            <p>
+                                This gate is special because it has 2 names,
+                                it can also be called as XAND gate (Exclusive AND)
+                            </p>
+                            <canvas id="XNOR_function">
+
+                            </canvas>
+                            <p class="truth">Truth table : </p>
+                            <img src="./images/XNOR_gate_truth_table.png" alt="XNOR truth table">
+                        </li>
+                    </ol>
+                </div>
+            </div>
+            <div class="sub">
+                <h2>Quiz TIME :</h2>
+                <p id="evil"> because I am very evil, hahaha</p>
+                <!-- there will be a quiz on logic gates -->
+                <!-- short quiz, like 3 questions about assigning logic gates based on their descriptions -->
+                 <!-- on second thought, what about 5 questions -->
+                <div id="quiz-1" alt="Sorry quiz is unavailable to dummies"></div>
+            </div>
+            <div class="sub">
+                <h2>1 Bit half-adder</h2>
+                <p>
+                    1 bit half-adder is a circuit that adds up 2 inputs(1 bit each) to get a result.
+                </p>
+                <div class="subsub">
+                    <p>Basically, it does the basic 1 + 1 = 2.</p>
+                    <p>(1 in binary = 1, 10 in binary = 2)</p>
+                </div>
+                <p>EXPLORE: </p>
+                <!-- add up 2 1 bit values and show a 2 bit result -->
+                <canvas id="1bit-half-adder-expected-results">
+
+                </canvas>
+                <h2>Now the question is:</h2>
+                <p>
+                    How are we going to construct the glorious "1 bit half-adder"
+                    using the logic gates?
+                </p>
+                <p><b> Thinking... </b></p>
+                <img src="images/thinking.jpg" alt="thinking">
+                <h2></h2>
+                <h2>
+                    Well, do you still remember about truth tables?
+                </h2>
+                <p>Here's the truth table for our circuit.</p>
+                <img src="images/half adder truth table.png" alt="half-adder truth">
+                <div class="subsub">
+                    <p>Circuit for truth table? That's too hard for me. <button type="button" id="yes-papa">Yes</button>
+                    </p>
+                    <!-- button reply "Don't worry you got Papa EC " -->
+                </div>
+                <p>Here's what we can do:</p>
+                <h2>Analysis through breaking down the table</h2>
+                <p>In the circuit, we have 2 inputs and 2 outputs.</p>
+                <p>Logic gates except NOT gate all support 2 inputs and gives out 1 output.</p>
+                <p>Simple math tells us that:</p>
+                <div class="subsub">
+                    <p>1 output + 1 output = 2 outputs</p>
+                    <p>I am a math genius <button type="button" id="yes-genius">Yes</button></p>
+                    <!-- reply YES, you are -->
+                </div>
+                <p>Which means that,we can separate each output into its own part
+                    and combine them together to form a circuit</p>
+                <div class="subsub">
+                    <h2>Output 1:</h2>
+                    <div class="smartstuff">
+                        <p>When input A is 0, input B is 0, it returns 0</p>
+                        <p>When input A is 1, input B is 0, it returns 1</p>
+                        <p>When input A is 0, input B is 1, it returns 1</p>
+                        <p>When input A is 1, input B is 1, it returns 0</p>
+                    </div>
+                    <p>It only returns 1 only if ONE of the inputs are 1,
+                        but not when both of them is 1.
+                    </p>
+                    <div class="subsubsub">
+                        <p>Does it ring a bell?</p>
+                    </div>
+                    <!-- choice for the logic gates, show correct, if its correct, else say try harder -->
+                    <div class="choose-logic-gate-1"></div>
+                </div>
+                <div class="subsub">
+                    <h2>Output 2:</h2>
+                    <div class="smartstuff">
+                        <p>When input A is 0, input B is 0, it returns 0</p>
+                        <p>When input A is 1, input B is 0, it returns 0</p>
+                        <p>When input A is 0, input B is 1, it returns 0</p>
+                        <p>When input A is 1, input B is 1, it returns 1</p>
+                    </div>
+                    <p>It only returns 1 when both of the inputs are 1.
+                    </p>
+                    <div class="choose-logic-gate-2"></div>
+                </div>
+                <div>
+                    <h2>This part will be unlocked when you finished the quests</h2>
+                </div>
+                <!-- show complete circuit when reader choose the correct gates -->
+                <!-- say congrats as well -->
+                <div id="Show-complete-half-adder-circuit" hidden>
+                    <h2>Congratulations! You built a half-adder!</h2>
+
+                    <p>
+                        The XOR gate calculates the Sum, while the AND gate calculates the Carry.
+                    </p>
+
+                    <img src="images/half adder.png"
+                        alt="A half-adder circuit using an XOR gate for Sum and an AND gate for Carry.">
+                </div>
+            </div>
+            <div class="sub">
+                <h2>1 bit full adder</h2>
+                <p>Our circuit in the last section is actually incomplete.</p>
+                <p>As it does not account for carry</p>
+                <img src="images/Addition_with_carry.png" alt="math addition carry">
+                <p>Here's the circuit for the 1 bit full adder.</p>
+                <p>It has 3 inputs, A, B and Carry</p>
+                <p>And, 2 outputs.</p>
+                <div id="1-bit-full-adder" class="subsub">
+                    <p>Here's the interactive tab:</p>
+                    <canvas id="full-adder-demo"></canvas>
+
+                    <h3>Complete full-adder circuit</h3>
+                    <img src="images/full adder.png" alt="Full adder circuit diagram with XOR, AND and OR gates.">
+                </div>
+                <p>And that is the last piece of our puzzle.</p>
+                <p>With just a tiny bit of modifications, we can make a <span>better, bigger,
+                        tremendous, magnificient ...(-1000 words)</span>
+                </p>
+                <p id="POWERFUL">multi-bit full adder!!!</p>
+            </div>
+            <div class="sub">
+                <h2>Multi-bit Full Adder</h2>
+                <p>The complete set that performs addition just like real computers, calculators and CPU</p>
+                <p>Capable of adding integer numbers from 0 to the numbers represented using N bits.</p>
+                <p>We construct it by chaining multiple 1 bit full adders in a row.</p>
+                <!-- show the adder here(4bit), by chaining full adders ,interactive -->
+                <div id="multi-bit-adder">
+                    <h3>Interactive 4-bit adder</h3>
+                    <canvas id="multi-bit-adder-demo"></canvas>
+
+                    <h3>How the full adders are connected</h3>
+                    <canvas id="multi-bit-circuit"></canvas>
+                </div>
+            </div>
+            <div id="ending">
+                <h1>And that's the end of our story!</h1>
+                <h2>Thank you very much for reading this.</h2>
+                <h2>Have a nice day!!!</h2>
+                <!-- doesnt work -->
+                <!-- <button type="button" id="fireworks">Press this for fireworks!</button> -->
+            </div>
+    </main>
+
+</body>
+
+</html>
